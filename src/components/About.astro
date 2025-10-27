@@ -1,0 +1,49 @@
+---
+import "../styles/global.css"; 
+import {Image} from "astro:assets";	//아스트로 전용 이미지 컴포넌트
+import profileImg from "../assets/images/profile_khs.jpg";
+---
+
+<section
+  id="about"
+  class="py-20 bg-gradient-to-r from-purple-400 to-pink-200"
+>
+  <!-- 제목 -->
+  <h2 class="text-3xl font-title text-center text-white mb-12">About Me!</h2>
+
+  <!-- 내용 카드 -->
+  <div class="grid md:grid-cols-2 gap-10 bg-white max-w-5xl mx-auto rounded-2xl shadow-lg p-8 items-center">
+    
+    <!-- 왼쪽 텍스트 -->
+    <div class="font-body text-gray-700 leading-relaxed">
+      <h3 class="text-xl font-title font-semibold mb-2 text-purple-700">
+        Junior Fullstack Developer
+      </h3>
+
+      <p class="mb-6">
+        안녕하세요 👋<br/>
+        저는 <strong>React</strong>와 <strong>Spring Boot</strong> 기반으로
+        사용자 중심의 웹 서비스를 개발하는 
+        <strong>신입 풀스택 개발자 김희선</strong>입니다.<br/>
+        프론트엔드의 인터랙션부터 백엔드의 데이터 로직까지, 
+        사용자 경험을 개선하는 개발을 지향합니다.
+      </p>
+
+      <div class="mt-4 text-sm">
+        <p><strong>📱 Tel:</strong> 010-9396-9507</p>
+        <p><strong>✉️ Email:</strong> khseon0526@naver.com</p>
+      </div>
+    </div>
+
+    <!-- 오른쪽 프로필 이미지 -->
+    <div class="flex justify-center">
+      <Image
+        src={profileImg}
+        alt="Profile"
+        width={224}
+        height={224}
+        class="rounded-2xl object-cover shadow-md border-4 border-purple-200"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+
+
+# Build output
+dist/
+.astro/
+.output/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.bun/
+.yarn/
+.npm/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS / Editor settings
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test & temp files (미사용 시 제거)
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Temporary / Backup files
+*.tmp
+*.swp
+*.bak
+
+# Deployment & cache
+gh-pages/
+.cache/
+
+
