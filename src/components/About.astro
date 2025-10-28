@@ -1,49 +1,98 @@
 ---
-import "../styles/global.css"; 
-import {Image} from "astro:assets";	//아스트로 전용 이미지 컴포넌트
+import "../styles/global.css";
+import { Image } from "astro:assets";
 import profileImg from "../assets/images/profile_khs.jpg";
+import { IconBrandGithub, IconMail } from "@tabler/icons-react";
 ---
 
 <section
   id="about"
-  class="py-20 bg-gradient-to-r from-purple-400 to-pink-200"
+  class="py-16 bg-gradient-to-r from-purple-400 to-pink-200 relative overflow-hidden"
 >
-  <!-- 제목 -->
-  <h2 class="text-3xl font-title text-center text-white mb-12">About Me!</h2>
+  <!-- 배경 장식 -->
+  <div class="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+  <div class="absolute bottom-20 right-20 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+  <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-purple-300/20 rounded-lg rotate-45"></div>
 
-  <!-- 내용 카드 -->
-  <div class="grid md:grid-cols-2 gap-10 bg-white max-w-5xl mx-auto rounded-2xl shadow-lg p-8 items-center">
+  <h2 class="text-4xl font-title font-extrabold text-center text-white mb-12" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.3);">
+    About Me!
+  </h2>
+
+  <div class="grid md:grid-cols-2 gap-10 bg-white max-w-5xl mx-auto rounded-2xl shadow-2xl p-8 items-center border-4 border-white/50 relative z-10">
     
-    <!-- 왼쪽 텍스트 -->
-    <div class="font-body text-gray-700 leading-relaxed">
-      <h3 class="text-xl font-title font-semibold mb-2 text-purple-700">
-        Junior Fullstack Developer
-      </h3>
-
-      <p class="mb-6">
-        안녕하세요 👋<br/>
-        저는 <strong>React</strong>와 <strong>Spring Boot</strong> 기반으로
-        사용자 중심의 웹 서비스를 개발하는 
-        <strong>신입 풀스택 개발자 김희선</strong>입니다.<br/>
-        프론트엔드의 인터랙션부터 백엔드의 데이터 로직까지, 
-        사용자 경험을 개선하는 개발을 지향합니다.
-      </p>
-
-      <div class="mt-4 text-sm">
-        <p><strong>📱 Tel:</strong> 010-9396-9507</p>
-        <p><strong>✉️ Email:</strong> khseon0526@naver.com</p>
-      </div>
-    </div>
-
-    <!-- 오른쪽 프로필 이미지 -->
-    <div class="flex justify-center">
+    <!-- 왼쪽: 프로필 -->
+    <div class="flex justify-center relative">
+      <div class="absolute inset-0 bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl scale-110 -z-10 blur-lg"></div>
+      
       <Image
         src={profileImg}
-        alt="Profile"
+        alt="김희선 프로필 이미지"
         width={224}
         height={224}
-        class="rounded-2xl object-cover shadow-md border-4 border-purple-200"
+        class="rounded-2xl object-cover shadow-xl border-4 border-white hover:scale-105 hover:shadow-2xl transition-all duration-300 w-48 h-48 md:w-56 md:h-56 relative z-10"
       />
+      
+    </div>
+
+    <!-- 오른쪽: 정보 -->
+    <div class="font-body text-gray-500 leading-relaxed">
+      <h3 class="text-2xl font-title font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">
+        Junior Fullstack Developer
+      </h3>
+      
+      <p class="text-gray-700 mb-4 text-sm leading-relaxed">
+        사용자 중심의 직관적인 UI와 안정적인 백엔드를 통해<br/>
+        가치 있는 서비스를 만드는 개발자입니다.
+      </p>
+
+      <!-- 정보 (아이콘 추가) -->
+      <div class="space-y-3 text-sm md:text-base">
+        <p class="flex items-center gap-2">
+          <span class="text-purple-500">👤</span>
+          <strong>Name :</strong> 김희선
+        </p>
+        <p class="flex items-center gap-2">
+          <span class="text-pink-500">📍</span>
+          <strong>Add :</strong> 서울시 영등포구 영등포동
+        </p>
+        <p class="flex items-center gap-2">
+          <span class="text-blue-500">📞</span>
+          <strong>Tel :</strong> 010-9396-9507
+        </p>
+        <p class="flex items-center gap-2">
+          <span class="text-green-500">✉️</span>
+          <strong>Email :</strong> khseon0526@naver.com
+        </p>
+      </div>
+
+      <!-- 통계 카드 -->
+      <!-- <div class="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-gray-200">
+        <div class="text-center p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+          <p class="text-xl font-bold text-purple-600">2+</p>
+          <p class="text-xs text-gray-600">Projects</p>
+        </div>
+        <div class="text-center p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition">
+          <p class="text-xl font-bold text-pink-600">1+</p>
+          <p class="text-xs text-gray-600">Years</p>
+        </div>
+        <div class="text-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+          <p class="text-xl font-bold text-blue-600">100+</p>
+          <p class="text-xs text-gray-600">Commits</p>
+        </div>
+      </div> -->
+
+      <!-- 아이콘 & 버튼 -->
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="https://github.com/kimheeseon0526/portfolio_khs.git" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-all group">
+          <IconBrandGithub size={20} class="text-gray-700 group-hover:text-purple-600 transition" />
+          <span class="text-sm font-medium text-gray-700">GitHub</span>
+        </a>
+
+        <a href="mailto:khseon0526@naver.com" class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-all group">
+          <IconMail size={20} class="text-gray-700 group-hover:text-blue-500 transition" />
+          <span class="text-sm font-medium text-gray-700">Email</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

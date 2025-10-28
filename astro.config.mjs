@@ -2,14 +2,19 @@ import mdx from '@astrojs/mdx';
 import tailwind from '@astrojs/tailwind';
 import icon from "astro-icon";
 import { defineConfig, squooshImageService } from 'astro/config';
+import react from "@astrojs/react";
+
 
 export default defineConfig({
-  integrations: [tailwind(), mdx(), icon({
-    include: {
-      mdi: ["*"]
-    }
-  })],
+  integrations: [
+    tailwind(),
+    mdx(),
+    icon({
+      include: { mdi: ['*'] },
+    }),
+    react(), 
+  ],
   image: {
-    service: squooshImageService()
-  }
+    service: squooshImageService(),
+  },
 });
